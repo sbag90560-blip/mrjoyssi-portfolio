@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>박상희 · 숏폼 포트폴리오 | 우리집 조이씨</title>
-<meta name="description" content="인스타그램 @mr.joyssi를 운영하는 박상희의 숏폼 포트폴리오. 기획·대본·소스 수집·CapCut 편집·Fish Audio 보이스까지 직접 합니다. 최고 조회수 200만 뷰, 월간 조회수 580만, 팔로워 1.8만.">
+<meta name="description" content="인스타그램 @mr.joyssi를 운영하는 박상희의 숏폼 포트폴리오. 기획·대본·소스 수집·CapCut 편집·Fish Audio 보이스까지 직접 합니다. 최고 조회수 200만 뷰, 월간 조회수 580만, 팔로워 1.8만, 브랜드 협업 44건.">
 <meta property="og:title" content="박상희 · 숏폼 포트폴리오">
 <meta property="og:description" content="릴스 기획부터 편집까지 혼자 합니다. 최고 조회수 200만 뷰, 월간 조회수 580만, 팔로워 1.8만.">
 <meta property="og:type" content="website">
@@ -66,7 +66,7 @@ h1{font-size:clamp(30px,4.2vw,46px);line-height:1.28;letter-spacing:-.03em;margi
 .hero-media .ph video{opacity:0;transition:opacity .4s ease}
 .hero-media .ph.playing video{opacity:1}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:52px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
 .stat .n{font-size:clamp(24px,3vw,34px);font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat .n small{font-size:.5em;font-weight:600;margin-left:2px;color:var(--muted)}
 .stat .l{font-size:13px;color:var(--muted);margin-top:2px}
@@ -141,6 +141,32 @@ h2{font-size:clamp(23px,2.7vw,31px);letter-spacing:-.025em;line-height:1.35;marg
 .post .m a{font-weight:650;color:var(--ink);border-bottom:1px solid #d5cec1}
 .post .m a:hover{color:var(--accent);border-color:var(--accent)}
 
+/* brand collab archive */
+.adlabel{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:40px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+.adlabel h3{margin:0;font-size:16px;font-weight:730;letter-spacing:-.01em}
+.adlabel .cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-family:inherit;font-size:13px;font-weight:550;line-height:1.2;cursor:pointer;transition:.15s ease}
+.chip:hover{border-color:#c9c1b2}
+.chip b{font-weight:600;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"] b{color:#b3aa9c}
+.adgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.adcard{display:flex;flex-direction:column;gap:2px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 13px;transition:.16s ease}
+.adcard:hover{border-color:#c9c1b2;transform:translateY(-2px);box-shadow:0 8px 20px rgba(50,40,25,.07)}
+.adcard[hidden]{display:none}
+.adcard .cat{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:650;color:var(--muted);letter-spacing:.02em;padding-right:44px}
+.adcard .cat::before{content:"";width:6px;height:6px;border-radius:50%;flex:0 0 6px;background:#c3bbad}
+.adcard[data-cat="food"] .cat::before{background:#cf4a24}
+.adcard[data-cat="care"] .cat::before{background:#8a7a5e}
+.adcard[data-cat="visit"] .cat::before{background:#3f6b62}
+.adcard[data-cat="life"] .cat::before{background:#b07d4a}
+.adcard .brand{font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.35;padding-right:6px}
+.adcard .prod{font-size:13px;color:var(--muted);line-height:1.5}
+.adcard .go{position:absolute;right:15px;top:13px;font-size:11.5px;font-weight:600;color:#b6ada0}
+.adcard:hover .go{color:var(--accent)}
+.adnote{margin:16px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
 /* contact */
 .contact{background:var(--ink);color:#f4f0e9;border-radius:22px;padding:48px;margin:0 0 -1px}
 .contact h2{color:#fff}
@@ -159,6 +185,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
   .grid-4{grid-template-columns:repeat(2,1fr)}
   .tools{grid-template-columns:1fr 1fr}
   .gal{grid-template-columns:repeat(3,1fr)}
+  .adgrid{grid-template-columns:repeat(2,1fr)}
   .cols4{grid-template-columns:repeat(2,1fr)}
   .cols3{grid-template-columns:repeat(2,1fr)}
   .stats{grid-template-columns:repeat(2,1fr);gap:20px}
@@ -172,6 +199,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
   .tools{grid-template-columns:1fr}
   .gal{grid-template-columns:repeat(2,1fr);gap:12px}
   .cols3,.cols4{grid-template-columns:1fr}
+  .adgrid{grid-template-columns:1fr}
   /* 광고·바이럴 카드는 모바일에서 가로 목록으로 */
   .post{flex-direction:row}
   .post .shot{width:118px;flex:0 0 118px;aspect-ratio:9/16}
@@ -231,6 +259,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
       <div class="stat"><div class="n">200만<small>뷰</small></div><div class="l">릴스 한 편 최고 조회수</div></div>
       <div class="stat"><div class="n">580만<small>+</small></div><div class="l">월간 조회수·도달</div></div>
       <div class="stat"><div class="n">1.8만</div><div class="l">인스타그램 팔로워</div></div>
+      <div class="stat"><div class="n">44<small>건</small></div><div class="l">브랜드 협업·광고</div></div>
       <div class="stat"><div class="n">304<small>개</small></div><div class="l">1년간 올린 게시물</div></div>
     </div>
 
@@ -241,7 +270,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
       </div>
       <div class="cv-row">
         <span class="cv-k">쇼핑·광고 숏폼</span>
-        <span class="cv-v">최근 1년 · 쇼핑 숏폼 23편, 인스타 광고·제휴 3건 <em>(한일전기·퓨리나×펫프렌즈·젠틀베이크)</em></span>
+        <span class="cv-v">최근 1년 · 쇼핑 숏폼 23편, 인스타 광고·제휴 44건 <em>(한일전기·퓨리나×펫프렌즈·젠틀베이크·동원 뉴트리플랜·페스룸 등)</em></span>
       </div>
     </div>
   </div>
@@ -335,9 +364,9 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
 <section id="ads" style="padding-top:0">
   <div class="wrap">
     <div class="sect-head">
-      <p class="eyebrow">브랜드 협업</p>
+      <p class="eyebrow">브랜드 협업 44건</p>
       <h2>광고·제휴 숏폼</h2>
-      <p>인스타그램 @mr.joyssi에 올라간 광고·제휴 콘텐츠입니다. 좋아요·댓글 수는 2026년 12월 5일 공개 화면에서 확인한 값입니다.</p>
+      <p>인스타그램 @mr.joyssi에 올라간 광고·제휴 콘텐츠입니다. 최근 4건은 아래에 소개하고, 지난 40건은 카테고리별로 모았습니다. 카드를 누르면 인스타그램 원본으로 넘어갑니다.</p>
     </div>
     <div class="cols4">
       <article class="post">
@@ -347,6 +376,15 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
           <h3>Dr.A펫온</h3>
           <p>"갓생 산다던 말티즈의 하루" 콘셉트로 관절·피부 케어 모드를 쓰는 장면을 담았습니다. 캡션에 사용법과 인증 내용을 정리했습니다.</p>
           <div class="m"><span class="num">2026.12.02 · ♥ 1,012 · 댓글 15</span><a href="https://www.instagram.com/reel/DgclyWly7vS/" target="_blank" rel="noopener">보기</a></div>
+        </div>
+      </article>
+      <article class="post">
+        <div class="shot"><span class="kind">방문</span><img src="assets/img/medikingdom.jpg" alt="메디킹덤약국 판교 방문 릴스 썸네일" loading="lazy"></div>
+        <div class="bd">
+          <span class="brand">메디킹덤약국 판교 · 반려동물 동반 매장</span>
+          <h3>개모차 끌고 다녀온 약국</h3>
+          <p>동반 입장이 되는 매장을 개모차 시점으로 찍었습니다. 위치, 영업시간, 동반 조건을 캡션에 정리했습니다. 광고 표기는 없는 방문 콘텐츠입니다.</p>
+          <div class="m"><span class="num">2026.11.29 · ♥ 190 · 댓글 14</span><a href="https://www.instagram.com/reel/DgWFnkLSD0Z/" target="_blank" rel="noopener">보기</a></div>
         </div>
       </article>
       <article class="post">
@@ -367,16 +405,15 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-betwe
           <div class="m"><span class="num">2026.11.17 · ♥ 528 · 댓글 31</span><a href="https://www.instagram.com/reel/Df17aGYSeLz/" target="_blank" rel="noopener">보기</a></div>
         </div>
       </article>
-      <article class="post">
-        <div class="shot"><span class="kind">방문</span><img src="assets/img/medikingdom.jpg" alt="메디킹덤약국 판교 방문 릴스 썸네일" loading="lazy"></div>
-        <div class="bd">
-          <span class="brand">메디킹덤약국 판교 · 반려동물 동반 매장</span>
-          <h3>개모차 끌고 다녀온 약국</h3>
-          <p>동반 입장이 되는 매장을 개모차 시점으로 찍었습니다. 위치, 영업시간, 동반 조건을 캡션에 정리했습니다. 광고 표기는 없는 방문 콘텐츠입니다.</p>
-          <div class="m"><span class="num">2026.11.29 · ♥ 190 · 댓글 14</span><a href="https://www.instagram.com/reel/DgWFnkLSD0Z/" target="_blank" rel="noopener">보기</a></div>
-        </div>
-      </article>
     </div>
+
+    <div class="adlabel">
+      <h3>지난 협업 40건</h3>
+      <span class="cnt" id="adcount">전체 40건</span>
+    </div>
+    <div class="filters" id="adfilters" role="group" aria-label="협업 카테고리"></div>
+    <div class="adgrid" id="adgrid"></div>
+    <p class="adnote">카테고리는 미디어킷 기준입니다. 허레이 배변패드 공구 예고와 위드제트 굿즈 두 건은 릴스가 아닌 피드 게시물입니다. 링크는 2026.12.05 확인 기준.</p>
   </div>
 </section>
 
@@ -554,6 +591,93 @@ heroes.forEach(function(ph){
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   document.querySelectorAll('.hero-media video').forEach(function(v){ v.pause(); v.removeAttribute('autoplay'); });
   heroes.forEach(function(ph){ ph.classList.remove('playing'); });
+}
+
+/* 광고·제휴 40건 — 미디어킷 협업 사례 목록 그대로 (최신순) */
+var AD_CAT = {all:'전체', food:'먹거리·영양', care:'용품·케어', visit:'방문·서비스', life:'라이프스타일'};
+var adCases = [
+  {c:'food',  b:'바이오핏',            p:'데일리 액티브 랩 (관절 영양제)',   id:'Dfa_zIzSw6s'},
+  {c:'life',  b:'리필드',              p:'두피케어 몰티즈 콜라보 기획세트',  id:'DfPO0U9y0FU'},
+  {c:'visit', b:'글로티 스튜디오',     p:'반려동물 프로필·가족사진 촬영',    id:'DfCTmWuSqhQ'},
+  {c:'food',  b:'온릿',                p:'내추럴 후코큐브 + 댓글 이벤트',     id:'De6m7fwy6bU'},
+  {c:'food',  b:'펫쿠르트 (큐토펫)',   p:'건강하개 프로젝트 왈 RX 사료',     id:'DetfYE0SWYl'},
+  {c:'food',  b:'베츠초이스 (닥터독)', p:'브레스 플러스 (호흡기 영양제)',    id:'Dd8yjpNyLNc'},
+  {c:'food',  b:'동원 뉴트리플랜',     p:'데일리뮨 사료 + 소프트뮨 습식',    id:'Dd0z_Hoy-zV'},
+  {c:'care',  b:'페스룸',              p:'핑크 수딩샴푸',                    id:'DdlrJv-Shnl'},
+  {c:'food',  b:'포포몽',              p:'밸런스 스틱',                      id:'Dc0uMpbSmto'},
+  {c:'food',  b:'포펙트',              p:'수제 간식',                        id:'Dcn3Djoy9g9'},
+  {c:'food',  b:'베츠초이스 (닥터독)', p:'S+ (피부 영양제)',                 id:'DciuQHYS4Xd'},
+  {c:'food',  b:'울애기쌩쌩',          p:'스팀베이크드 사료',                id:'DcdjSg8yEJu'},
+  {c:'care',  b:'허레이',              p:'배변패드 공구',                    id:'DcOH9SuyNnd'},
+  {c:'care',  b:'허레이',              p:'배변패드 공구 예고',               id:'DcLgLP-EuK4', k:'p'},
+  {c:'food',  b:'포옹',                p:'포옹테리셔스 토퍼',                id:'Dbspqq3yUuA'},
+  {c:'care',  b:'이아소펫',            p:'콜드레이저 관절 홈케어 기기',      id:'DbftjUySc84'},
+  {c:'care',  b:'바우펫',              p:'댕트 (이동가방·하우스)',           id:'DbLKb0OS-Q7'},
+  {c:'care',  b:'마마포레스트',        p:'고체 탈취제',                      id:'DbA4hO2SH39'},
+  {c:'food',  b:'바이오펫츠',          p:'NK 멍심환',                        id:'DagyRXPSioY'},
+  {c:'care',  b:'허레이',              p:'히어로 배변패드',                  id:'DacspWeSvZe'},
+  {c:'food',  b:'케어사이드',          p:'보울라디 맥스 등 영양제',          id:'DaNVEgny4QV'},
+  {c:'care',  b:'릴리브',              p:'펫러그',                            id:'DZ6TgDFyMI0'},
+  {c:'food',  b:'메디퍼피',            p:'체중·관절 영양 간식',              id:'DZofabXRwkT'},
+  {c:'visit', b:'포옹',                p:'앱 포인트 30만원 이벤트',          id:'DZg4phzy3-L'},
+  {c:'care',  b:'무밍',                p:'젤리 쿠션',                        id:'DZYuLBMyvrR'},
+  {c:'food',  b:'닥터리코',            p:'스쿠팅 (항문낭 영양제)',           id:'DZAJGL0yN3z'},
+  {c:'care',  b:'몽제',                p:'펫베드',                            id:'DY4TUmLSUKy'},
+  {c:'visit', b:'포옹',                p:'알러지 검사 + 맞춤 사료',          id:'DYEu4mnS3t6'},
+  {c:'care',  b:'엘녹스',              p:'아이드롭',                          id:'DXrNLwmEiGd'},
+  {c:'visit', b:'매드포갈릭',          p:'위드 펫 스타필드안성점',            id:'DXeEco1kvSh'},
+  {c:'care',  b:'페스룸',              p:'마일드 클린 티슈',                  id:'DXWmSDIkj_H'},
+  {c:'care',  b:'페스룸',              p:'퀵 클렌징 세트',                    id:'DWyioO1klVI'},
+  {c:'food',  b:'페스룸',              p:'타이니 오메가-3',                  id:'DWi8p3lErkd'},
+  {c:'food',  b:'해링턴',              p:'그레인프리 사료',                  id:'DWBi5MVEq82'},
+  {c:'care',  b:'바오바오펫',          p:'스르륵 배변패드',                  id:'DVs5aDsEntR'},
+  {c:'care',  b:'위드제트',            p:'굿즈 관련 샤라웃',                  id:'DVZ0q-9kkdi'},
+  {c:'care',  b:'페스룸',              p:'포우 케어 에센스',                  id:'DVLSixQktSU'},
+  {c:'care',  b:'위드제트',            p:'조이 얼굴 프린팅 굿즈 (선물)',      id:'DU2ykYkt3V', k:'p'},
+  {c:'food',  b:'페스룸',              p:'전복&amp;황태 보양죽',                  id:'DUkrfM1kmrA'},
+  {c:'care',  b:'라비앙독',            p:'매너벨트',                          id:'DUaZ0hsknWy'}
+];
+
+var adGrid = document.getElementById('adgrid');
+var adFilters = document.getElementById('adfilters');
+var adCount = document.getElementById('adcount');
+
+function adUrl(it){ return 'https://www.instagram.com/' + (it.k === 'p' ? 'p/' : 'reel/') + it.id + '/'; }
+function adKind(it){ return it.k === 'p' ? '게시물' : '릴스'; }
+
+if (adGrid && adFilters){
+  var adCounts = {all: adCases.length};
+  adCases.forEach(function(it){ adCounts[it.c] = (adCounts[it.c] || 0) + 1; });
+
+  adFilters.innerHTML = ['all', 'food', 'care', 'visit', 'life'].filter(function(k){ return adCounts[k]; }).map(function(k){
+    return '<button class="chip" type="button" data-cat="' + k + '" aria-pressed="' + (k === 'all') + '">'
+      + AD_CAT[k] + ' <b>' + adCounts[k] + '</b></button>';
+  }).join('');
+
+  adGrid.innerHTML = adCases.map(function(it){
+    return '<a class="adcard" data-cat="' + it.c + '" href="' + adUrl(it) + '" target="_blank" rel="noopener">'
+      + '<span class="cat">' + AD_CAT[it.c] + '</span>'
+      + '<span class="brand">' + it.b + '</span>'
+      + '<span class="prod">' + it.p + '</span>'
+      + '<span class="go">' + adKind(it) + ' ↗</span>'
+      + '</a>';
+  }).join('');
+
+  adFilters.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    var cat = btn.dataset.cat;
+    Array.prototype.forEach.call(adFilters.querySelectorAll('button'), function(b){
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    var shown = 0;
+    Array.prototype.forEach.call(adGrid.querySelectorAll('.adcard'), function(card){
+      var ok = cat === 'all' || card.dataset.cat === cat;
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    adCount.textContent = (cat === 'all' ? '전체 ' : AD_CAT[cat] + ' ') + shown + '건';
+  });
 }
 </script>
 </body>
