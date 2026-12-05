@@ -69,52 +69,54 @@ img,video{display:block;max-width:100%}
 .head-cta{margin-left:26px}
 
 /* ── hero ─────────────────────────────────────────────── */
-.hero{position:relative;padding-top:92px}
-.hero-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:"Inter Tight",sans-serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding-top:22px;border-top:1px solid var(--line)}
+.hero{position:relative;padding:calc(64px + clamp(34px,5.4vw,72px)) 0 clamp(48px,6.4vw,84px);overflow:hidden}
+.hero::before{content:"";position:absolute;right:-8%;top:-16%;width:min(720px,68vw);height:min(720px,68vw);background:radial-gradient(closest-side,rgba(112,132,218,.17),rgba(112,132,218,.05) 55%,transparent 72%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,74px);align-items:center}
+.hero-label{display:flex;align-items:center;gap:11px;margin:0;font-family:"Inter Tight",sans-serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.hero-label::before{content:"";width:26px;height:1px;background:rgba(255,255,255,.3);flex:0 0 26px}
 h1.display{
-  margin:clamp(20px,3.2vw,40px) 0 0;text-align:center;font-family:"Inter Tight","Pretendard Variable",Pretendard,sans-serif;
-  font-size:clamp(48px,9.2vw,132px);line-height:.92;letter-spacing:-.05em;font-weight:650;
+  margin:clamp(18px,2.6vw,30px) 0 0;font-family:"Inter Tight","Pretendard Variable",Pretendard,sans-serif;
+  font-size:clamp(46px,6.3vw,94px);line-height:.94;letter-spacing:-.05em;font-weight:650;
 }
 h1.display .thin{font-weight:200;font-style:italic;letter-spacing:-.02em}
 h1.display .bold{font-weight:700;letter-spacing:-.05em}
-.hero-sub{margin:clamp(18px,2.4vw,26px) auto 0;max-width:36em;text-align:center;color:var(--muted);font-size:clamp(13.5px,1.3vw,15.5px);letter-spacing:.005em}
+.hero-sub{margin:clamp(16px,2vw,22px) 0 0;max-width:26em;color:var(--muted);font-size:clamp(13.5px,1.25vw,15.5px);letter-spacing:.005em}
 .hero-sub b{color:var(--ink);font-weight:550}
+.hero-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(20px,2.6vw,28px)}
 
-/* fan showcase */
-.fan{
-  position:relative;max-width:var(--wrap);margin:clamp(24px,3.4vw,46px) auto 0;
-  height:clamp(290px,26.5vw,352px);
-}
-.fan::before{
-  content:"";position:absolute;left:50%;top:34%;width:min(920px,92vw);height:min(520px,60vw);transform:translate(-50%,-30%);
-  background:radial-gradient(closest-side,rgba(120,140,220,.20),rgba(120,140,220,.06) 55%,transparent 72%);
-  filter:blur(6px);pointer-events:none;
-}
-.fan-card{
-  position:absolute;left:50%;top:0;margin:0;
-  width:clamp(96px,13.4vw,174px);aspect-ratio:9/16;
-  border-radius:10px;overflow:hidden;background:var(--panel-2);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 34px 64px -24px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.4);
-  transform:translateX(-50%) rotate(var(--r,0deg));
-  transform-origin:50% 430%;
-  transition:transform .55s var(--ease),box-shadow .55s var(--ease),filter .35s var(--ease);
-  will-change:transform;
-}
-.fan-card img,.fan-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fan-card video{opacity:0;transition:opacity .35s var(--ease)}
-.fan-card.playing video{opacity:1}
-.fan-card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none}
-.fan:hover .fan-card{filter:brightness(.58) saturate(.9)}
-.fan .fan-card:hover{filter:none;transform:translateX(-50%) rotate(var(--r,0deg)) translateY(-20px) scale(1.05);box-shadow:0 48px 80px -22px rgba(0,0,0,.98);z-index:20!important}
+/* hero reel carousel */
+.studio{--reel-h:min(64vh,528px);--reel-w:calc(var(--reel-h)*0.5625);justify-self:end;width:calc(var(--reel-w) + 26px);max-width:100%}
+.reel-track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
+.reel-track::-webkit-scrollbar{display:none}
+.reel-track.dragging{scroll-snap-type:none;cursor:grabbing}
+.reel{position:relative;flex:0 0 var(--reel-w);height:var(--reel-h);padding:0;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#000;cursor:pointer;scroll-snap-align:start;transition:border-color .3s var(--ease)}
+.reel:hover{border-color:rgba(255,255,255,.36)}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel video{opacity:0;transition:opacity .5s var(--ease)}
+.reel.playing video{opacity:1}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,0) 58%,rgba(9,9,11,.42) 82%,rgba(9,9,11,.78) 100%);pointer-events:none}
+.reel-txt{position:absolute;left:14px;right:14px;bottom:13px;z-index:1;text-align:left}
+.reel-txt .t{display:block;font-size:13px;font-weight:600;letter-spacing:-.015em;line-height:1.35;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.reel-txt .p{display:block;margin-top:4px;font-size:10.5px;letter-spacing:.02em;color:rgba(255,255,255,.66)}
+.reel-bar{display:flex;align-items:center;gap:14px;margin-top:14px}
+.reel-count{font-family:"Inter Tight",sans-serif;font-size:11px;letter-spacing:.14em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.reel-count b{color:var(--ink);font-weight:600}
+.reel-dots{display:flex;align-items:center;gap:5px;flex:1}
+.reel-dots button{width:16px;height:2px;padding:0;border:0;background:rgba(255,255,255,.22);cursor:pointer;transition:background .25s var(--ease),width .25s var(--ease)}
+.reel-dots button[aria-current="true"]{background:var(--ink);width:26px}
+.reel-nav{display:flex;gap:6px}
+.reel-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.reel-nav button:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.34)}
+.reel-nav svg{width:9px;height:14px;stroke:currentColor;stroke-width:1.6;fill:none}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(20px,3vw,40px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat{padding:clamp(20px,2.6vw,30px) clamp(12px,2vw,26px) clamp(22px,2.8vw,32px);border-left:1px solid var(--line)}
-.stat:first-child{border-left:0;padding-left:0}
-.stat .n{font-family:"Inter Tight","Pretendard Variable",Pretendard,sans-serif;font-size:clamp(24px,3vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+/* stats — hero 왼쪽 칼럼 2×2 */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(26px,3.6vw,42px)}
+.stat{padding:16px 0 2px;border-top:1px solid var(--line)}
+.stat:nth-child(even){border-left:1px solid var(--line);padding-left:clamp(14px,1.8vw,22px)}
+.stat:nth-child(n+3){padding-top:18px}
+.stat .n{font-family:"Inter Tight","Pretendard Variable",Pretendard,sans-serif;font-size:clamp(23px,2.5vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .stat .n em{font-style:normal;font-size:.4em;font-weight:450;color:var(--muted);margin-left:4px;letter-spacing:0}
-.stat .l{margin-top:8px;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+.stat .l{margin-top:7px;font-size:11px;color:var(--dim);letter-spacing:.02em}
 
 /* ── common section bits ──────────────────────────────── */
 .kicker{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-family:"Inter Tight",sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
@@ -294,6 +296,7 @@ footer{padding:26px 0 40px;font-size:11.5px;color:var(--dim)}
   .profile-in{grid-template-columns:1fr;gap:34px}
   .lb-panel{gap:22px}
   .lb-info{width:220px}
+  .studio{--reel-h:min(58vh,440px)}
 }
 @media (max-width:860px){
   .nav{display:none}
@@ -301,33 +304,18 @@ footer{padding:26px 0 40px;font-size:11.5px;color:var(--dim)}
   .viral .works{grid-template-columns:repeat(2,1fr)}
   .ch-head{grid-template-columns:1fr}
   .ch-links{justify-content:flex-start}
-  /* fan → swipeable row */
-  .fan{
-    display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-    height:auto;margin:0;padding:4px clamp(20px,4vw,40px) 16px;scrollbar-width:none;max-width:100%;
-    scroll-padding-left:clamp(20px,4vw,40px);
-  }
-  .fan::-webkit-scrollbar{display:none}
-  .fan::before{display:none}
-  .fan-card{
-    position:relative;left:auto;top:auto;flex:0 0 34%;width:34%;max-width:240px;
-    transform:none!important;transform-origin:center;scroll-snap-align:start;border-radius:9px;
-  }
-  .fan:hover .fan-card{filter:none}
-  .fan .fan-card:hover{
-    transform:none!important;
-    box-shadow:0 34px 64px -24px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.4);
-  }
+  /* hero: 텍스트 아래로 스튜디오 슬라이더 */
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .studio{justify-self:stretch;width:100%}
+  .reel-track{gap:10px}
+  .reel{flex:0 0 calc(100% - 34px);height:auto;aspect-ratio:9/16}
+  .reel-bar{margin-top:12px}
 }
 @media (max-width:720px){
   html{scroll-padding-top:76px}
-  .hero{padding-top:92px}
-  .hero-meta{font-size:9px;letter-spacing:.16em}
+  .hero{padding-top:88px}
+  .hero-label{font-size:9px;letter-spacing:.16em}
   h1.display{letter-spacing:-.05em}
-  .fan-card{flex:0 0 44%;width:44%;max-width:190px}
-  .stats{grid-template-columns:repeat(2,1fr);border-bottom:0}
-  .stat{border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
-  .stat:nth-child(odd){border-left:0;padding-left:0}
   .works{grid-template-columns:repeat(2,1fr)}
   .viral .works{grid-template-columns:repeat(2,1fr)}
   .arc{grid-template-columns:1fr}
@@ -378,52 +366,68 @@ footer{padding:26px 0 40px;font-size:11.5px;color:var(--dim)}
 
   <!-- ── HERO ─────────────────────────────────────────── -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-meta">
-        <span>Park Sanghui — Shortform Editor</span>
-        <span>Seoul · 2026</span>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-label">Short-form Editor · @mr.joyssi</p>
+        <h1 class="display"><span class="thin">Shortform</span><br><span class="bold">Editor</span></h1>
+        <p class="hero-sub"><b>박상희</b> — 기획부터 편집·보이스까지, 직접 끝냅니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-light" href="#index">작업 보기</a>
+          <a class="btn btn-line" href="mailto:sanghui991124@gmail.com">이메일</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n">200<em>만</em></div><div class="l">릴스 최고 조회수</div></div>
+          <div class="stat"><div class="n">580<em>만</em></div><div class="l">월간 조회수</div></div>
+          <div class="stat"><div class="n">1.8<em>만</em></div><div class="l">팔로워</div></div>
+          <div class="stat"><div class="n">44<em>건</em></div><div class="l">브랜드 협업</div></div>
+        </div>
       </div>
-      <h1 class="display"><span class="thin">Shortform</span> <span class="bold">Editor</span></h1>
-      <p class="hero-sub"><b>박상희</b> — 기획부터 편집·보이스까지, 직접 끝냅니다.</p>
-    </div>
 
-    <div class="fan" aria-hidden="true">
-      <figure class="fan-card" style="--r:-19deg;z-index:1">
-        <img src="assets/img/shop_hydrangea.jpg" alt="">
-        <video src="assets/video/hydrangea.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
-      </figure>
-      <figure class="fan-card" style="--r:-12.6deg;z-index:2">
-        <img src="assets/img/shop_tshirt.jpg" alt="">
-        <video src="assets/video/tshirt.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
-      </figure>
-      <figure class="fan-card" style="--r:-6.3deg;z-index:3">
-        <img src="assets/img/shop_bubble.jpg" alt="">
-        <video src="assets/video/bubble.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
-      </figure>
-      <figure class="fan-card" style="--r:0deg;z-index:4">
-        <img src="assets/img/shop_gelato.jpg" alt="">
-        <video src="assets/video/gelato.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
-      </figure>
-      <figure class="fan-card" style="--r:6.3deg;z-index:3">
-        <img src="assets/img/shop_bread.jpg" alt="">
-        <video src="assets/video/bread.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
-      </figure>
-      <figure class="fan-card" style="--r:12.6deg;z-index:2">
-        <img src="assets/img/shop_pinwheel.jpg" alt="">
-        <video src="assets/video/pinwheel.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
-      </figure>
-      <figure class="fan-card" style="--r:19deg;z-index:1">
-        <img src="assets/img/shop_latte.jpg" alt="">
-        <video src="assets/video/latte.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
-      </figure>
-    </div>
-
-    <div class="wrap">
-      <div class="stats">
-        <div class="stat"><div class="n">200<em>만</em></div><div class="l">릴스 최고 조회수</div></div>
-        <div class="stat"><div class="n">580<em>만</em></div><div class="l">월간 조회수</div></div>
-        <div class="stat"><div class="n">1.8<em>만</em></div><div class="l">팔로워</div></div>
-        <div class="stat"><div class="n">44<em>건</em></div><div class="l">브랜드 협업</div></div>
+      <div class="studio">
+        <div class="reel-track" id="reelTrack" aria-label="대표 릴스 슬라이더">
+          <button class="reel" type="button" data-id="gelato" data-title="젤라또" data-meta="쇼핑 · 29초 · 1080×1920" aria-label="젤라또 — 크게 보기">
+            <img src="assets/img/shop_gelato.jpg" alt="젤라또 숏폼 장면">
+            <video src="assets/video/gelato.mp4" muted loop playsinline preload="metadata" disableRemotePlayback></video>
+            <span class="reel-txt"><span class="t">젤라또</span><span class="p">쇼핑 · 29초</span></span>
+          </button>
+          <button class="reel" type="button" data-id="bread" data-title="간편 붕어빵" data-meta="쇼핑 · 27초 · 1080×1920" aria-label="간편 붕어빵 — 크게 보기">
+            <img src="assets/img/shop_bread.jpg" alt="간편 붕어빵 숏폼 장면" loading="lazy">
+            <video src="assets/video/bread.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
+            <span class="reel-txt"><span class="t">간편 붕어빵</span><span class="p">쇼핑 · 27초</span></span>
+          </button>
+          <button class="reel" type="button" data-id="tshirt" data-title="아이 그림으로 만드는 티셔츠" data-meta="쇼핑 · 22초 · 1080×1920" aria-label="아이 그림으로 만드는 티셔츠 — 크게 보기">
+            <img src="assets/img/shop_tshirt.jpg" alt="아이 그림 티셔츠 숏폼 장면" loading="lazy">
+            <video src="assets/video/tshirt.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
+            <span class="reel-txt"><span class="t">아이 그림으로 만드는 티셔츠</span><span class="p">쇼핑 · 22초</span></span>
+          </button>
+          <button class="reel" type="button" data-id="bubble" data-title="비눗방울 놀이" data-meta="쇼핑 · 20초 · 1080×1920" aria-label="비눗방울 놀이 — 크게 보기">
+            <img src="assets/img/shop_bubble.jpg" alt="비눗방울 놀이 숏폼 장면" loading="lazy">
+            <video src="assets/video/bubble.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
+            <span class="reel-txt"><span class="t">비눗방울 놀이</span><span class="p">쇼핑 · 20초</span></span>
+          </button>
+          <button class="reel" type="button" data-id="latte" data-title="옥수수라떼" data-meta="쇼핑 · 23초 · 1080×1920" aria-label="옥수수라떼 — 크게 보기">
+            <img src="assets/img/shop_latte.jpg" alt="옥수수라떼 숏폼 장면" loading="lazy">
+            <video src="assets/video/latte.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
+            <span class="reel-txt"><span class="t">옥수수라떼</span><span class="p">쇼핑 · 23초</span></span>
+          </button>
+          <button class="reel" type="button" data-id="hydrangea" data-title="종이 수국 만들기" data-meta="쇼핑 · 17초 · 1080×1920" aria-label="종이 수국 만들기 — 크게 보기">
+            <img src="assets/img/shop_hydrangea.jpg" alt="종이 수국 숏폼 장면" loading="lazy">
+            <video src="assets/video/hydrangea.mp4" muted loop playsinline preload="none" disableRemotePlayback></video>
+            <span class="reel-txt"><span class="t">종이 수국 만들기</span><span class="p">쇼핑 · 17초</span></span>
+          </button>
+        </div>
+        <div class="reel-bar">
+          <span class="reel-count"><b id="reelNow">01</b> / 06</span>
+          <div class="reel-dots" id="reelDots" role="group" aria-label="대표 릴스 선택"></div>
+          <div class="reel-nav">
+            <button type="button" id="reelPrev" aria-label="이전 릴스">
+              <svg viewBox="0 0 9 14"><path d="M7.5 1L1.5 7l6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" id="reelNext" aria-label="다음 릴스">
+              <svg viewBox="0 0 9 14"><path d="M1.5 1l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -971,17 +975,106 @@ footer{padding:26px 0 40px;font-size:11.5px;color:var(--dim)}
       + '</a>';
   }).join("");
 
-  /* ── hero fan: hover play ───────────────────────────── */
-  Array.prototype.forEach.call(document.querySelectorAll(".fan-card"), function(card){
-    var v = card.querySelector("video");
-    if (!v || !canHover || reduce) return;
-    card.addEventListener("pointerenter", function(){
-      v.play().then(function(){ card.classList.add("playing"); }).catch(function(){});
+  /* ── hero reel carousel ─────────────────────────────── */
+  var track = document.getElementById("reelTrack");
+  if (track){
+    var slides = Array.prototype.slice.call(track.querySelectorAll(".reel"));
+    var dotsBox = document.getElementById("reelDots");
+    var nowEl = document.getElementById("reelNow");
+    var prevBtn = document.getElementById("reelPrev");
+    var nextBtn = document.getElementById("reelNext");
+    var current = 0;
+    var reelList = slides.map(function(el){
+      return {t: el.dataset.title, _m: el.dataset.meta, _v: "assets/video/" + el.dataset.id + ".mp4", _d: SHOP_DRIVE};
     });
-    card.addEventListener("pointerleave", function(){
-      v.pause(); card.classList.remove("playing");
+
+    dotsBox.innerHTML = slides.map(function(el, i){
+      return '<button type="button" data-i="' + i + '" aria-current="' + (i === 0) + '" aria-label="' + el.dataset.title + ' 보기"></button>';
+    }).join("");
+    var dots = Array.prototype.slice.call(dotsBox.querySelectorAll("button"));
+
+    function setActive(i, opts){
+      current = i;
+      slides.forEach(function(el, k){
+        var v = el.querySelector("video");
+        var on = k === i;
+        el.classList.toggle("playing", on);
+        if (v){
+          if (on){
+            v.play().catch(function(){});
+          } else {
+            v.pause();
+          }
+        }
+        dots[k].setAttribute("aria-current", String(on));
+      });
+      nowEl.textContent = String(i + 1).padStart(2, "0");
+    }
+
+    function goTo(i){
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var el = slides[i];
+      var box = el.getBoundingClientRect();
+      var tbox = track.getBoundingClientRect();
+      track.scrollTo({left: track.scrollLeft + (box.left - tbox.left), behavior: reduce ? "auto" : "smooth"});
+      setActive(i);
+    }
+
+    prevBtn.addEventListener("click", function(){ goTo(current - 1); });
+    nextBtn.addEventListener("click", function(){ goTo(current + 1); });
+    dotsBox.addEventListener("click", function(e){
+      var b = e.target.closest("button[data-i]");
+      if (b) goTo(+b.dataset.i);
     });
-  });
+
+    /* which slide is in view (swipe / scroll) */
+    if ("IntersectionObserver" in window){
+      var ioReel = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting && en.intersectionRatio > 0.6){
+            var i = slides.indexOf(en.target);
+            if (i > -1 && i !== current) setActive(i);
+          }
+        });
+      }, {root: track, threshold: [0.6]});
+      slides.forEach(function(s){ ioReel.observe(s); });
+    }
+
+    /* desktop drag to scroll */
+    var down = false, startX = 0, startScroll = 0, moved = 0, suppressClick = false;
+    track.addEventListener("pointerdown", function(e){
+      if (e.pointerType === "touch") return;
+      down = true; startX = e.clientX; startScroll = track.scrollLeft; moved = 0;
+      track.classList.add("dragging");
+    });
+    window.addEventListener("pointermove", function(e){
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = Math.abs(dx);
+      track.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener("pointerup", function(){
+      if (!down) return;
+      down = false;
+      track.classList.remove("dragging");
+      if (moved > 6){
+        suppressClick = true;
+        setTimeout(function(){ suppressClick = false; }, 80);
+        var w = slides[0].getBoundingClientRect().width + 12;
+        goTo(Math.round(track.scrollLeft / w));
+      }
+    });
+
+    slides.forEach(function(el, i){
+      el.addEventListener("click", function(){
+        if (suppressClick) return;
+        if (i !== current){ goTo(i); return; }
+        openLB(reelList, i);
+      });
+    });
+
+    setActive(0);
+  }
 
   /* ── scroll reveal ──────────────────────────────────── */
   var io = null;
